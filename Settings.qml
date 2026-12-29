@@ -9,7 +9,7 @@ ColumnLayout {
     required property PluginContext plugin
     spacing: Arctic.gap
 
-    Button {
+    Pill {
         label: "Open console"
         // Main.qml owns the window; reach it through this shell's own IPC.
         onClicked: Quickshell.execDetached(["qs", "ipc", "--pid", String(Quickshell.processId), "call", "tailscale", "open"])

@@ -1,16 +1,19 @@
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import qs.plugin
 
 // State and processes live here, so output and running commands survive
-// closing the console window.
+// closing the console.
 Scope {
     id: root
 
     required property PluginContext plugin
 
-    property bool open: false
+    // Name of the screen whose drawer is out, "" when all are closed.
+    property string openScreen: ""
+    readonly property bool open: openScreen !== ""
     // Parsed `tailscale status --json`, or null when it could not be read.
     property var status: null
     property string statusError: ""
@@ -81,6 +84,10 @@ Scope {
         command.running = false;
     }
 
+    function focusedScreen(): string {
+        return Hyprland.focusedMonitor?.name ?? Quickshell.screens[0].name;
+    }
+
     function refresh(): void {
         if (!statusProc.running)
             statusProc.running = true;
@@ -119,10 +126,10 @@ Scope {
         }
     }
 
-    // Only polls while the console is open.
+    // Often while open; now and then while closed, for the dot on the tab.
     Timer {
-        interval: 5000
-        running: root.open
+        interval: root.open ? 5000 : 30000
+        running: true
         repeat: true
         triggeredOnStart: true
         onTriggered: root.refresh()
@@ -132,20 +139,20 @@ Scope {
         target: "tailscale"
 
         function toggle(): void {
-            root.open = !root.open;
+            root.openScreen = root.open ? "" : root.focusedScreen();
         }
         function open(): void {
-            root.open = true;
+            root.openScreen = root.focusedScreen();
         }
         function close(): void {
-            root.open = false;
+            root.openScreen = "";
         }
     }
 
-    LazyLoader {
-        active: root.open
+    Variants {
+        model: Quickshell.screens
 
-        Console {
+        EdgeTab {
             backend: root
         }
     }

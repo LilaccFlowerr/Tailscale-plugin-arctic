@@ -1,6 +1,6 @@
 # Tailscale for Arctic Shell
 
-A console window with your tailnet's devices, quick actions (connect,
+A pull-out tab in the bottom left corner, in the shell's own style: a console with your tailnet's devices, quick actions (connect,
 disconnect, status, netcheck, ping, exit node) and a prompt that runs any
 `tailscale` command.
 
@@ -8,7 +8,7 @@ disconnect, status, netcheck, ping, exit node) and a prompt that runs any
 
     python3 ~/arctic/arctic-shell/scripts/plugins-io.py dev ~/plugins/tailscale
 
-Enable it in **Settings → Plugins**, then press **Open console**.
+Enable it in **Settings → Plugins**, then hover over the **Tailscale** tab in the bottom left of any screen.
 
 ## Open from a keybind
 
