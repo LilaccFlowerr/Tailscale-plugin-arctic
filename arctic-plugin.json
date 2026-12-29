@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "lilaccflowerr.tailscale",
+  "name": "Tailscale",
+  "version": "0.1.0",
+  "api": "1.0",
+  "description": "A Tailscale console: see your devices, pick an exit node and run tailscale commands.",
+  "license": "MIT",
+  "author": "LilaccFlowerr",
+  "tags": ["tailscale", "vpn", "network", "console"],
+  "capabilities": ["window", "process", "network", "ipc"],
+  "entry": {
+    "main": "Main.qml",
+    "settings": "Settings.qml"
+  }
+}
